@@ -15,10 +15,17 @@ on:
 
 jobs:
   build-ios:
-    runs-on: macos-latest
-    timeout-minutes: 30
+    runs-on: macos-15-intel
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+
+      # بعض حزم الإعلانات مبنية مسبقا على iOS 26 SDK، لذلك نختار أحدث Xcode مثبت على الخادم.
+      - name: Use the newest installed Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
+          xcodebuild -version
 
       - uses: subosito/flutter-action@v2
         with:
